@@ -1,0 +1,210 @@
+PR10241:
+  name: PROF:IN10:241
+  shape:
+  - 1388
+  - 1038
+  pixel_size: 17.94
+YAG02:
+  name: YAGS:IN20:241
+  shape:
+  - 1392
+  - 1040
+  pixel_size: 18.07
+YAGG1:
+  name: YAGS:IN20:841
+  shape:
+  - 1392
+  - 1040
+  pixel_size: 4.65
+YAG03:
+  name: YAGS:IN20:351
+  shape:
+  - 1392
+  - 1040
+  pixel_size: 18.09
+PR10465:
+  name: PROF:IN10:465
+  shape:
+  - 538
+  - 290
+  pixel_size: 16.81
+OTRH1:
+  name: OTRS:IN20:465
+  shape:
+  - 1392
+  - 1040
+  pixel_size: 18.59
+PR10471:
+  name: PROF:IN10:471
+  shape:
+  - 1292
+  - 964
+  pixel_size: 14.81
+OTRH2:
+  name: OTRS:IN20:471
+  shape:
+  - 1392
+  - 1040
+  pixel_size: 19.16
+PR10571:
+  name: PROF:IN10:571
+  shape:
+  - 1388
+  - 1038
+  pixel_size: 11.1732
+OTR2:
+  name: OTRS:IN20:571
+  shape:
+  - 1392
+  - 1040
+  pixel_size: 12.66
+OTR3:
+  name: OTRS:IN20:621
+  shape:
+  - 1392
+  - 1040
+  pixel_size: 12.05
+PR10711:
+  name: PROF:IN10:711
+  shape:
+  - 1292
+  - 964
+  pixel_size: 11.71
+OTR4:
+  name: OTRS:IN20:711
+  shape:
+  - 1392
+  - 1040
+  pixel_size: 16.91
+YAGS1:
+  name: YAGS:IN20:921
+  shape:
+  - 1392
+  - 1040
+  pixel_size: 17.75
+YAGS2:
+  name: YAGS:IN20:995
+  shape:
+  - 1392
+  - 1040
+  pixel_size: 4.65
+OTR0H04:
+  name: OTRS:HTR:330
+  shape:
+  - 1944
+  - 1472
+  pixel_size: 19.37
+YAGH1:
+  name: YAGS:HTR:625
+  shape:
+  - 1944
+  - 1472
+  pixel_size: 10.78
+YAGH2:
+  name: YAGS:HTR:675
+  shape:
+  - 1944
+  - 1472
+  pixel_size: 11.6
+PR11316:
+  name: PROF:LI11:316
+  shape:
+  - 1292
+  - 964
+  pixel_size: 17.94
+PR11334:
+  name: PROF:LI11:334
+  shape:
+  - 1292
+  - 964
+  pixel_size: 17.94
+PR11342:
+  name: PROF:LI11:342
+  shape:
+  - 1292
+  - 964
+  pixel_size: 17.94
+OTRDG02:
+  name: OTRS:DIAG0:420
+  shape:
+  - 1944
+  - 1472
+  pixel_size: 17.48
+OTRDG04:
+  name: OTRS:DIAG0:525
+  shape:
+  - 1944
+  - 1472
+  pixel_size: 17.48
+OTRC006:
+  name: PROF:COL0:535
+  shape:
+  - 1944
+  - 1472
+  pixel_size: 19.71
+OTR11B:
+  name: PROF:BC1B:470
+  shape:
+  - 1944
+  - 1472
+  pixel_size: 12.32
+OTR21:
+  name: OTRS:LI24:807
+  shape:
+  - 1040
+  - 1392
+  pixel_size: 17.09
+OTRDOG:
+  name: PROF:DOG:305
+  shape:
+  - 1944
+  - 1472
+  pixel_size: 4.5
+YAGPSI:
+  name: YAGS:LTUH:743
+  shape:
+  - 1944
+  - 1472
+  pixel_size: 20.04
+OTRDMP:
+  name: OTRS:DMPH:695
+  shape:
+  - 1024
+  - 1024
+  pixel_size: 27.47
+PRDAS12:
+  name: PROF:SPA:700
+  shape:
+  - 1392
+  - 1040
+  pixel_size: 4.65
+PRDAS14:
+  name: PROF:SPA:928
+  shape:
+  - 1944
+  - 1472
+  pixel_size: 25.08
+PRDAS17:
+  name: PROF:SLTA:395
+  shape:
+  - 1944
+  - 1472
+  pixel_size: 25.97
+PRBRAM1:
+  name: PROF:SLTA:988
+  shape:
+  - 694
+  - 518
+  pixel_size: 3.45
+OTRSPDMP:
+  name: PROF:SLTD:897
+  shape:
+  - 1392
+  - 1040
+  pixel_size: 18.91
+OTRDMPB:
+  name: OTRS:DMPS:695
+  shape:
+  - 1024
+  - 1024
+  pixel_size: 28.65
