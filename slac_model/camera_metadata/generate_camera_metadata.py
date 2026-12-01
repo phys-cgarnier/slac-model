@@ -8,9 +8,12 @@ checked against a list of skip rules. To change behavior, edit
 Requires channel access (run on a machine with EPICS CA connectivity).
 
 Usage:
-    python generate_camera_yaml_strategy.py [--output cameras.yaml]
+    python generate_camera_metadata.py [--output camera_metadata.yaml]
+
+By default the output is written to ``camera_metadata.yaml`` next to this script.
 """
 import argparse
+import os
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -20,6 +23,8 @@ from epics import caget
 
 from slac_db.device import get_devices, get_all_accessors, get_attribute
 from slac_tools.epics_data import get_archived
+
+DEFAULT_OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "camera_metadata.yaml")
 
 # Cameras that are no longer in service; skipped regardless of PV state.
 INACTIVE_CAMERAS = [
@@ -219,7 +224,7 @@ def build_camera_entry(camera, field_strategies=FIELD_STRATEGIES):
 
 
 def generate_camera_info(
-    output_path="cameras.yaml",
+    output_path=DEFAULT_OUTPUT,
     field_strategies=FIELD_STRATEGIES,
     skip_rules=SKIP_RULES,
 ):
@@ -244,6 +249,6 @@ def generate_camera_info(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate profile monitor YAML")
-    parser.add_argument("--output", default="cameras.yaml", help="Output YAML path")
+    parser.add_argument("--output", default=DEFAULT_OUTPUT, help="Output YAML path")
     args = parser.parse_args()
     generate_camera_info(args.output)
