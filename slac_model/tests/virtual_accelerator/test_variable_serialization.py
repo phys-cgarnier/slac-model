@@ -29,8 +29,8 @@ if HAS_CHEETAH:
 # Guard Bmad imports
 if HAS_BMAD:
     try:
-        from slac_model.virtual_accelerator.actions import (
-            BmadQuadrupoleBCTRLVariable,
+        from slac_model.virtual_accelerator.bmad_actions import (
+            QuadrupoleBCTRLVariable as BmadQuadrupoleBCTRLVariable,
         )
     except ImportError:
         HAS_BMAD = False

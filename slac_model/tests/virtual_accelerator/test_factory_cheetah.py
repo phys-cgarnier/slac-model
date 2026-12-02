@@ -71,7 +71,7 @@ def test_get_model_and_variable_classes(simulator):
     sorted({name for mapping in ACCESSOR_MAPPING.values() for name in mapping.values()}),
 )
 def test_accessor_mapping_classes_exist(class_name):
-    """Ensure every configured action class is defined in actions.py."""
+    """Ensure every configured action class is defined in torch_actions.py."""
     assert hasattr(actions, class_name), f"Missing action class: {class_name}"
 
 

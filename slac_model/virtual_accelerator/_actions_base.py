@@ -9,20 +9,19 @@ This module contains:
    specific ScalarVariable base class (from lume or lume_torch).
 
 Usage pattern:
-    # In a backend-specific module (actions.py or torch_actions.py):
+    # In a backend-specific module (bmad_actions.py or torch_actions.py):
     
-    class ScalarVariable(LumeScalarVariable, AgnosticSimulatorMixin):
-        def model_post_init(self, __context):
-            # Load backend conversion module
-            from slac_model.pv_conversion import bmad
-            self.set_instance_conversion_module(bmad)
+    class ScalarVariable(AgnosticSimulatorMixin, LumeScalarVariable):
+        _conversion_module_path = "slac_model.pv_conversion.bmad"
     
     class QuadrupoleBCTRLVariable(ScalarVariable, _QuadrupoleBCTRLVariableMixin):
         pass
 """
 
-from typing import Any
+from typing import Any, ClassVar
 from abc import ABC
+from importlib import import_module
+from types import ModuleType
 
 from pydantic import PrivateAttr
 from lume.actions import ReadOnlyActionMixin, WritableActionMixin
@@ -38,10 +37,38 @@ class AgnosticSimulatorMixin(ABC):
     
     The _instance_conversion_module private attribute is never serialized
     and will be re-established when the Variable is instantiated again via model_post_init().
+    Deep copies share the imported conversion module while copying variable state.
+    Place this mixin before the Pydantic variable base to override its copy method.
+    Backend classes declare _conversion_module_path; None leaves binding explicit.
     """
     element_name: str
+    _conversion_module_path: ClassVar[str | None] = None
     # Pydantic private attribute - not a field, never serialized
     _instance_conversion_module: Any = PrivateAttr(default=None)
+
+    def model_post_init(self, __context: Any) -> None:
+        """Bind the declared backend without serializing its module or import path."""
+        super().model_post_init(__context)
+        if self._conversion_module_path is None:
+            self.set_instance_conversion_module(None)
+            return
+        try:
+            module = import_module(self._conversion_module_path)
+        except ImportError as error:
+            raise RuntimeError(
+                f"Cannot load conversion module {self._conversion_module_path!r} "
+                f"for {type(self).__name__}. Error: {error}"
+            ) from error
+        self.set_instance_conversion_module(module)
+
+    def __deepcopy__(self, memo: dict[int, Any] | None = None):
+        """Preserve the backend binding without trying to pickle a Python module."""
+        if memo is None:
+            memo = {}
+        module = getattr(self, "_instance_conversion_module", None)
+        if isinstance(module, ModuleType):
+            memo[id(module)] = module
+        return super().__deepcopy__(memo)
 
     def get_conversion_module(self) -> Any:
         """Get the conversion module for this instance.

@@ -108,7 +108,7 @@ def test_unsupported_simulator_raises_virtual_accelerator():
     sorted({name for mapping in ACCESSOR_MAPPING.values() for name in mapping.values()}),
 )
 def test_accessor_mapping_classes_exist(class_name):
-    """Ensure every configured action class is defined in actions.py."""
+    """Ensure every configured action class is defined in bmad_actions.py."""
     assert hasattr(bmad_actions, class_name), f"Missing action class: {class_name}"
 
 

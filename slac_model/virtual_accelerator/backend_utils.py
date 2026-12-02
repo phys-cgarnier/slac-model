@@ -3,7 +3,7 @@
 This module provides functions to select the appropriate variable classes and
 model classes based on the simulator type. Variable classes are created on-demand
 for each backend using the generic definitions from the appropriate actions module:
-- actions.py for non-torch backends (Bmad/Tao, Impact, etc.)
+- bmad_actions.py for Bmad/Tao
 - torch_actions.py for torch-based backends (Cheetah)
 
 Conversion modules are bound per instance to prevent cross-backend interference.
@@ -91,7 +91,7 @@ def get_variable_class(
     ensuring the correct backend is used for get/set operations.
     
     The variable class is imported from the appropriate actions module:
-    - actions.py for non-torch backends (Bmad/Tao, Impact, etc.)
+    - bmad_actions.py for Bmad/Tao
     - torch_actions.py for torch-based backends (Cheetah)
 
     Args:

@@ -53,42 +53,24 @@ from slac_model.virtual_accelerator._actions_base import (
 )
 
 
-class ScalarVariable(LumeScalarVariable, AgnosticSimulatorMixin):
+class ScalarVariable(AgnosticSimulatorMixin, LumeScalarVariable):
     """Base Bmad scalar variable with Bmad conversion module support.
     
     Automatically loads the Bmad conversion module during initialization
     via model_post_init(), enabling direct variable creation without get_variable_class().
     """
     
-    def model_post_init(self, __context) -> None:
-        """Load Bmad conversion module on instantiation."""
-        try:
-            from slac_model.pv_conversion import bmad
-            self.set_instance_conversion_module(bmad)
-        except ImportError as e:
-            raise RuntimeError(
-                f"Cannot load Bmad conversion module for {type(self).__name__}. "
-                f"Error: {e}"
-            ) from e
+    _conversion_module_path = "slac_model.pv_conversion.bmad"
 
 
-class EnumVariable(LumeEnumVariable, AgnosticSimulatorMixin):
+class EnumVariable(AgnosticSimulatorMixin, LumeEnumVariable):
     """Base Bmad enum variable with Bmad conversion module support.
     
     Automatically loads the Bmad conversion module during initialization
     via model_post_init(), enabling direct variable creation without get_variable_class().
     """
     
-    def model_post_init(self, __context) -> None:
-        """Load Bmad conversion module on instantiation."""
-        try:
-            from slac_model.pv_conversion import bmad
-            self.set_instance_conversion_module(bmad)
-        except ImportError as e:
-            raise RuntimeError(
-                f"Cannot load Bmad conversion module for {type(self).__name__}. "
-                f"Error: {e}"
-            ) from e
+    _conversion_module_path = "slac_model.pv_conversion.bmad"
 
 
 # ============================================================================

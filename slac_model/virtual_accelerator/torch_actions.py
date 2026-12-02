@@ -53,42 +53,24 @@ from slac_model.virtual_accelerator._actions_base import (
 )
 
 
-class ScalarVariable(LumeTorchScalarVariable, AgnosticSimulatorMixin):
+class ScalarVariable(AgnosticSimulatorMixin, LumeTorchScalarVariable):
     """Base torch scalar variable with Cheetah conversion module support.
     
     Automatically loads the Cheetah conversion module during initialization
     via model_post_init(), enabling direct variable creation without get_variable_class().
     """
     
-    def model_post_init(self, __context) -> None:
-        """Load Cheetah conversion module on instantiation."""
-        try:
-            from slac_model.pv_conversion import cheetah
-            self.set_instance_conversion_module(cheetah)
-        except ImportError as e:
-            raise RuntimeError(
-                f"Cannot load Cheetah conversion module for {type(self).__name__}. "
-                f"Error: {e}"
-            ) from e
+    _conversion_module_path = "slac_model.pv_conversion.cheetah"
 
 
-class EnumVariable(LumeEnumVariable, AgnosticSimulatorMixin):
+class EnumVariable(AgnosticSimulatorMixin, LumeEnumVariable):
     """Base enum variable with Cheetah conversion module support.
     
     Automatically loads the Cheetah conversion module during initialization
     via model_post_init(), enabling direct variable creation without get_variable_class().
     """
     
-    def model_post_init(self, __context) -> None:
-        """Load Cheetah conversion module on instantiation."""
-        try:
-            from slac_model.pv_conversion import cheetah
-            self.set_instance_conversion_module(cheetah)
-        except ImportError as e:
-            raise RuntimeError(
-                f"Cannot load Cheetah conversion module for {type(self).__name__}. "
-                f"Error: {e}"
-            ) from e
+    _conversion_module_path = "slac_model.pv_conversion.cheetah"
 
 
 # ============================================================================
