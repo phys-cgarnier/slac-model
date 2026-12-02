@@ -88,14 +88,16 @@ def test_virtual_accelerator_deepcopy(tmp_path, archived):
     from lume_cheetah.simulator import CheetahSimulator
     from slac_model.virtual_accelerator.torch_actions import QuadrupoleBCTRLVariable
 
+    # Released lume-cheetah creates its internal energy probe in the default dtype.
+    dtype = torch.get_default_dtype()
     beam = cheetah.ParticleBeam.from_twiss(
         num_particles=100,
-        energy=torch.tensor(100e6, dtype=torch.float64),
-        beta_x=torch.tensor(1.0, dtype=torch.float64),
-        beta_y=torch.tensor(1.0, dtype=torch.float64),
-        emittance_x=torch.tensor(1e-7, dtype=torch.float64),
-        emittance_y=torch.tensor(1e-7, dtype=torch.float64),
-        dtype=torch.float64,
+        energy=torch.tensor(100e6, dtype=dtype),
+        beta_x=torch.tensor(1.0, dtype=dtype),
+        beta_y=torch.tensor(1.0, dtype=dtype),
+        emittance_x=torch.tensor(1e-7, dtype=dtype),
+        emittance_y=torch.tensor(1e-7, dtype=dtype),
+        dtype=dtype,
     )
     simulator = CheetahSimulator(
         segment=cheetah.Segment(
@@ -104,7 +106,7 @@ def test_virtual_accelerator_deepcopy(tmp_path, archived):
                     name="Q1", length=torch.tensor(0.3), k1=torch.tensor(0.5)
                 ),
             ]
-        ).double(),
+        ).to(dtype=dtype),
         initial_beam_distribution=beam,
     )
     name = "QUAD:TEST:BCTRL"
