@@ -10,6 +10,11 @@ import pytest
 @pytest.mark.parametrize("backend", ["bmad_actions", "torch_actions"])
 @pytest.mark.parametrize("kind", ["ScalarVariable", "EnumVariable"])
 def test_action_deepcopy(backend, kind):
+    pytest.importorskip("lume")
+    if backend == "torch_actions":
+        pytest.importorskip("lume_torch")
+    if backend == "bmad_actions":
+        pytest.importorskip("lume_bmad")
     conversion = "cheetah" if backend == "torch_actions" else "bmad"
     pytest.importorskip(f"slac_model.pv_conversion.{conversion}")
     actions = import_module(f"slac_model.virtual_accelerator.{backend}")
@@ -43,6 +48,7 @@ def test_action_deepcopy(backend, kind):
 
 
 def test_backend_import_failure_has_context(monkeypatch):
+    pytest.importorskip("lume")
     from slac_model.virtual_accelerator.bmad_actions import ScalarVariable
 
     monkeypatch.setattr(
@@ -57,6 +63,7 @@ def test_backend_import_failure_has_context(monkeypatch):
 
 
 def test_backend_resolution_is_lazy_and_shared(monkeypatch):
+    pytest.importorskip("lume")
     from slac_model.virtual_accelerator import _actions_base
     from slac_model.virtual_accelerator.bmad_actions import ScalarVariable
 
@@ -82,6 +89,11 @@ def test_backend_resolution_is_lazy_and_shared(monkeypatch):
 
 @pytest.mark.parametrize("archived", [False, True])
 def test_virtual_accelerator_deepcopy(tmp_path, archived):
+    # TODO: test copying for different backends
+
+    pytest.importorskip("lume")
+    pytest.importorskip("lume_torch")
+    pytest.importorskip("lume_cheetah")
     torch = pytest.importorskip("torch")
     cheetah = pytest.importorskip("cheetah")
     from lume_cheetah.model import LUMECheetahModel
