@@ -6,7 +6,7 @@ for each backend using the generic definitions from the appropriate actions modu
 - bmad_actions.py for Bmad/Tao
 - torch_actions.py for torch-based backends (Cheetah)
 
-Conversion modules are bound per instance to prevent cross-backend interference.
+Conversion module paths are declared per backend class and resolved on first use.
 """
 
 from typing import Any, Type
@@ -87,7 +87,7 @@ def get_variable_class(
     """Get the variable class for the given simulator backend.
     
     Returns the static variable class from the appropriate actions module.
-    The class automatically binds its conversion module via model_post_init(),
+    The class resolves its declared conversion module on first use,
     ensuring the correct backend is used for get/set operations.
     
     The variable class is imported from the appropriate actions module:

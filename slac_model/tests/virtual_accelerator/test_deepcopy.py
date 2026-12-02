@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 from importlib import import_module
+import pickle
 
 import pytest
 
@@ -22,6 +23,9 @@ def test_action_deepcopy(backend, kind):
     assert "_instance_conversion_module" not in config
     restored = type(variable).model_validate(config)
     assert restored.get_conversion_module() is variable.get_conversion_module()
+    assert not hasattr(variable, "_instance_conversion_module")
+    unpickled = pickle.loads(pickle.dumps(variable))
+    assert unpickled.get_conversion_module() is variable.get_conversion_module()
     copied, repeated = deepcopy([variable, variable])
     assert copied is repeated
     assert copied is not variable
@@ -44,11 +48,36 @@ def test_backend_import_failure_has_context(monkeypatch):
     monkeypatch.setattr(
         ScalarVariable, "_conversion_module_path", "missing_backend_for_test"
     )
+    variable = ScalarVariable(name="test", element_name="Q1")
     with pytest.raises(
         RuntimeError, match="missing_backend_for_test.*ScalarVariable"
     ) as error:
-        ScalarVariable(name="test", element_name="Q1")
+        variable.get_conversion_module()
     assert isinstance(error.value.__cause__, ImportError)
+
+
+def test_backend_resolution_is_lazy_and_shared(monkeypatch):
+    from slac_model.virtual_accelerator import _actions_base
+    from slac_model.virtual_accelerator.bmad_actions import ScalarVariable
+
+    calls = []
+
+    def resolve(path):
+        calls.append(path)
+        return import_module("math")
+
+    monkeypatch.setattr(ScalarVariable, "_conversion_module_path", "test_backend")
+    monkeypatch.setattr(_actions_base, "import_module", resolve)
+    _actions_base._resolve_conversion_module.cache_clear()
+    try:
+        first = ScalarVariable(name="first", element_name="Q1")
+        second = ScalarVariable(name="second", element_name="Q2")
+        assert calls == []
+        assert first.get_conversion_module() is second.get_conversion_module()
+        assert calls == ["test_backend"]
+        assert not hasattr(first, "_instance_conversion_module")
+    finally:
+        _actions_base._resolve_conversion_module.cache_clear()
 
 
 @pytest.mark.parametrize("archived", [False, True])

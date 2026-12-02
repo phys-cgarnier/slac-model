@@ -82,7 +82,7 @@ def test_get_model_and_variable_classes(simulator):
     assert get_model_class(simulator) is LUMEBmadModel
     
     # Test that we can get variable classes configured for the simulator.
-    # get_variable_class returns a subclass with the conversion module bound per instance.
+    # get_variable_class returns a backend class with a declared conversion module path.
     QuadBCTRLSubclass = get_variable_class(simulator, "QuadrupoleBCTRLVariable")
     assert issubclass(QuadBCTRLSubclass, bmad_actions.QuadrupoleBCTRLVariable)
     

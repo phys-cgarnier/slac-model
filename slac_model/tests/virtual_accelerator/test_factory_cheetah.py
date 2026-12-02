@@ -58,7 +58,7 @@ def test_get_model_and_variable_classes(simulator):
     assert get_model_class(simulator) is LUMECheetahModel
     
     # Test that we can instantiate static variable classes directly.
-    # The static classes automatically load their conversion module via model_post_init().
+    # The static classes resolve their declared conversion module on first use.
     QuadBCTRLVariable = actions.QuadrupoleBCTRLVariable
     
     # Verify that instances have the conversion module bound

@@ -2,7 +2,7 @@
 
 This module provides action classes based on ScalarVariable from lume that work
 with the Bmad/Tao simulator. These variables automatically load the Bmad
-conversion module on instantiation through model_post_init().
+conversion module lazily on first use through a shared cache.
 
 The device-specific base mixins are defined in _actions_base.py. This module
 combines them with the backend-specific ScalarVariable base class to create
@@ -11,7 +11,7 @@ the final variable classes.
 Usage:
     from slac_model.virtual_accelerator.bmad_actions import QuadrupoleBCTRLVariable
     
-    # Create a variable - conversion module is auto-loaded
+    # Create a variable - conversion module is resolved on first use
     quad_var = QuadrupoleBCTRLVariable(name="Q1", element_name="Q1_element")
     
     # Backend is already set up, ready to use
@@ -56,8 +56,8 @@ from slac_model.virtual_accelerator._actions_base import (
 class ScalarVariable(AgnosticSimulatorMixin, LumeScalarVariable):
     """Base Bmad scalar variable with Bmad conversion module support.
     
-    Automatically loads the Bmad conversion module during initialization
-    via model_post_init(), enabling direct variable creation without get_variable_class().
+    Resolves the Bmad conversion module on first use, enabling direct
+    variable creation without get_variable_class().
     """
     
     _conversion_module_path = "slac_model.pv_conversion.bmad"
@@ -66,8 +66,8 @@ class ScalarVariable(AgnosticSimulatorMixin, LumeScalarVariable):
 class EnumVariable(AgnosticSimulatorMixin, LumeEnumVariable):
     """Base Bmad enum variable with Bmad conversion module support.
     
-    Automatically loads the Bmad conversion module during initialization
-    via model_post_init(), enabling direct variable creation without get_variable_class().
+    Resolves the Bmad conversion module on first use, enabling direct
+    variable creation without get_variable_class().
     """
     
     _conversion_module_path = "slac_model.pv_conversion.bmad"
