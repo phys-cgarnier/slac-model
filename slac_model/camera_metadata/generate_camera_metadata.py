@@ -1,9 +1,13 @@
 """Generate profile monitor YAML using pluggable lookup strategies.
 
-Each output field (n_row, n_col, pixel_size) is resolved by trying an ordered
+Each output field (n_row, n_col, resolution, orient_x, orient_y) is resolved by trying an ordered
 list of strategies until one returns a usable value. Each device is first
 checked against a list of skip rules. To change behavior, edit
 ``FIELD_STRATEGIES`` or ``SKIP_RULES`` below; the generation loop stays the same.
+
+n_row, n_col and resolution are required: a camera missing any of them is left
+out of the output. orient_x and orient_y are optional: if they can't be read,
+the camera is still written with those fields set to ``None`` (``null`` in YAML).
 
 Requires channel access (run on a machine with EPICS CA connectivity).
 
@@ -102,10 +106,17 @@ class ValueStrategy(ABC):
 
 
 class Caget(ValueStrategy):
-    """Read the live value over channel access."""
+    """Read the live value over channel access.
+
+    Set ``as_string=True`` for enum PVs to get the state name, e.g. ``"Negative"``.
+    """
+
+    def __init__(self, locator, as_string=False):
+        super().__init__(locator)
+        self.as_string = as_string
 
     def read(self, pv):
-        return caget(pv)
+        return caget(pv, as_string=self.as_string)
 
 
 class Archiver(ValueStrategy):
@@ -132,10 +143,15 @@ def not_none(value):
 
 @dataclass
 class FieldSpec:
-    """Ordered strategies for one field and the test for a usable value."""
+    """Ordered strategies for one field and the test for a usable value.
+
+    If ``required`` is False, a camera is still written when the field can't
+    be read; the field is left as ``None``.
+    """
 
     strategies: list
     is_valid: callable = not_none
+    required: bool = True
 
     def resolve(self, camera):
         """Return the first valid value.
@@ -175,11 +191,20 @@ FIELD_STRATEGIES = {
         ],
         is_valid=nonzero,
     ),
-    "pixel_size": FieldSpec(
+    "resolution": FieldSpec(
         [
             Caget(AccessorPV("resolution")),
             Archiver(AccessorPV("resolution")),
         ],
+    ),
+    # Enum PVs ("Positive"/"Negative"); the archiver only stores the enum index.
+    "orient_x": FieldSpec(
+        [Caget(AccessorPV("orient_x"), as_string=True)],
+        required=False,
+    ),
+    "orient_y": FieldSpec(
+        [Caget(AccessorPV("orient_y"), as_string=True)],
+        required=False,
     ),
 }
 
@@ -210,16 +235,26 @@ SKIP_RULES = [
 
 
 def build_camera_entry(camera, field_strategies=FIELD_STRATEGIES):
-    """Resolve all fields for a camera; return ``None`` if any are missing."""
+    """Resolve all fields for a camera.
+
+    Return ``None`` (camera skipped) if a required field is missing. Optional
+    fields that can't be read are written as ``None``.
+    """
     values = {name: spec.resolve(camera) for name, spec in field_strategies.items()}
-    missing = [name for name, value in values.items() if value is None]
+    missing = [
+        name for name, value in values.items()
+        if value is None and field_strategies[name].required
+    ]
     if missing:
         print(f"Skipping {camera.device}: no strategy returned a value for {missing}")
         return None
     return {
         "name": camera.cs_name,
-        "shape": [int(values["n_row"]), int(values["n_col"])],
-        "pixel_size": float(values["pixel_size"]),
+        "n_row": int(values["n_row"]),
+        "n_col": int(values["n_col"]),
+        "resolution": float(values["resolution"]),
+        "orient_x": values["orient_x"],
+        "orient_y": values["orient_y"],
     }
 
 
