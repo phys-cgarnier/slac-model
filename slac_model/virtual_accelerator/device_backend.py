@@ -25,7 +25,7 @@ class ModelPV(_OfflinePV):
         self._model.set({self.pvname: value})
         return 1
 
-def backed_device(device, model):
+def lume_device(device, model):
     """Replace a device's PVs with ModelPVs for every PV the model serves."""
     pvs = device.controls_information.PVs
     swapped = {
