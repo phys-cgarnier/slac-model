@@ -207,6 +207,16 @@ def get_control_state(simulator, element_name: str) -> str:
 	return "Remote"
 
 
+def get_quadrupole_ctrl(simulator, element_name: str) -> str:
+	"""Get quadrupole control state (always 'Ready': no ramp in simulation)."""
+	return "Ready"
+
+
+def set_quadrupole_ctrl(simulator, element_name: str, value: str) -> None:
+	"""Accept CTRL commands as no-ops; the simulation has no ramp, so CTRL always reads 'Ready'."""
+	pass
+
+
 def get_bpm_tmit(simulator, element_name: str) -> torch.Tensor:
     """Get total intensity (TMIT) from BPM.
     

@@ -367,6 +367,14 @@ def get_control_state(simulator: Tao, element_name: str) -> str:
     """Get control state of a magnet (dummy value: always 'Remote')."""
     return "Remote"
 
+def get_quadrupole_ctrl(simulator: Tao, element_name: str) -> str:
+    """Get quadrupole control state. (dummy value: always 'Ready')"""
+    return "Ready"
+
+def set_quadrupole_ctrl(simulator: Tao, element_name: str, value: str) -> None:
+    """Accept CTRL commands as no-ops; the simulation has no ramp, so CTRL always reads 'Ready'."""
+    pass
+
 def get_bpm_tmit(simulator: Tao, element_name: str) -> float:
     """Get total intensity (TMIT) from BPM.
     

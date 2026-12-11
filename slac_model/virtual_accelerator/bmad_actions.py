@@ -25,6 +25,7 @@ from slac_model.virtual_accelerator._actions_base import (
     AgnosticSimulatorMixin,
     _QuadrupoleBCTRLVariableMixin,
     _QuadrupoleBACTVariableMixin,
+    _QuadrupoleCTRLVariableMixin,
     _SolenoidBCTRLVariableMixin,
     _SolenoidBACTVariableMixin,
     _CavityAMPLVariableMixin,
@@ -86,6 +87,8 @@ class QuadrupoleBCTRLVariable(ScalarVariable, _QuadrupoleBCTRLVariableMixin):
 class QuadrupoleBACTVariable(QuadrupoleBCTRLVariable, _QuadrupoleBACTVariableMixin):
     """Action that operates on the BACT property of Quadrupoles"""
 
+class QuadrupoleCTRLVariable(EnumVariable, _QuadrupoleCTRLVariableMixin):
+    """Action that operates on the CTRL property of Quadrupoles"""
 
 # ============================================================================
 # Solenoid Variables

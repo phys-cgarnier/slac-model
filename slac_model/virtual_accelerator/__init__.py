@@ -7,7 +7,9 @@ ACCESSOR_MAPPING = {
         "bcon": "QuadrupoleBCTRLVariable",
         "bmax": "BmaxVariable",
         "bmin": "BminVariable",
-        "ctrl": "ControlStateVariable"
+        #"ctrl": "ControlStateVariable"
+        "ctrl": "QuadrupoleCTRLVariable"
+
     },
     "BPM": {
         "tmit": "BPMTMITDummyVariable",
