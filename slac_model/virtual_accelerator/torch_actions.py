@@ -196,7 +196,7 @@ class KlystronBeamcode1StatVariable(ScalarVariable, _KlystronBeamcode1StatVariab
 
 class KlystronBeamcode2StatVariable(ScalarVariable, _KlystronBeamcode2StatVariableMixin):
     """
-    Klystron BEAMCODE2 status (CU_SXR): PV == 2 -> on (IN_USE=1), else off.
+    Klystron BEAMCODE2 status (CU_SXR): PV == 1 -> on (IN_USE=1), else off.
     element_name must be the klystron's overlay element.
     """
 
