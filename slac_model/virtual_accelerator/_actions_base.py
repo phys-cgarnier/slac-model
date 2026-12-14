@@ -303,12 +303,18 @@ class _ScreenResolutionVariableMixin(ReadOnlyActionMixin):
     get_function: str = "get_screen_resolution"
 
 
-class _ScreenImageArraySizeVariableMixin(ReadOnlyActionMixin):
+class _ScreenImageArrayRowSizeVariableMixin(ReadOnlyActionMixin):
     """Mixin for screen image array size."""
-    get_function: str = "get_screen_image_array_size"
+    get_function: str = "get_screen_image_array_row_size"
+    unit: str = "pixels"
 
+class _ScreenImageArrayColSizeVariableMixin(ReadOnlyActionMixin):
+    """Mixin for screen image array size."""
+    get_function: str = "get_screen_image_array_col_size"
+    unit: str = "pixels"
 
 class _ScreenOrientationVariableMixin(ReadOnlyActionMixin):
     """Mixin for screen orientation."""
     get_function: str = "get_screen_orientation"
 
+#TODO: setup orientation pvs

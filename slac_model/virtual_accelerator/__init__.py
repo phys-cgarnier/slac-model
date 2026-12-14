@@ -75,8 +75,8 @@ ACCESSOR_MAPPING = {
     "PROF": {
         "image": "ScreenImageVariable",
         "resolution": "ScreenResolutionVariable",
-        "n_row": "ScreenImageArraySizeVariable",
-        "n_col": "ScreenImageArraySizeVariable",
+        "n_row": "ScreenImageArrayRowSizeVariable",
+        "n_col": "ScreenImageArrayColSizeVariable",
         "orient_x": "ScreenOrientationVariable",
         "orient_y": "ScreenOrientationVariable"
     }

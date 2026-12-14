@@ -18,8 +18,11 @@ class ModelPV(_OfflinePV):
         if hasattr(v, "detach"):                 # torch -> numpy
             v = v.detach().cpu().numpy()
         if isinstance(v, np.ndarray) and v.ndim > 0:
-            return v.ravel()                     # Screen.image reshapes itself
-        return v if as_string else (float(v) if np.ndim(v) == 0 else v)
+            print(v.shape)
+            return v.ravel()
+        if np.ndim(v) == 0:
+            return np.asarray(v).item()                   # Screen.image reshapes itself
+        return v
 
     def put(self, value=None, wait=False, **kw):
         self._model.set({self.pvname: value})

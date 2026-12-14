@@ -53,7 +53,8 @@ from slac_model.virtual_accelerator._actions_base import (
     _CavityMODECFGVariableMixin,
     _ScreenImageVariableMixin,
     _ScreenResolutionVariableMixin,
-    _ScreenImageArraySizeVariableMixin,
+    _ScreenImageArrayRowSizeVariableMixin,
+    _ScreenImageArrayColSizeVariableMixin,
     _ScreenOrientationVariableMixin,
 )
 
@@ -265,9 +266,15 @@ class ScreenResolutionVariable(ScalarVariable, _ScreenResolutionVariableMixin):
     Screen resolution readback.
     """
 
-class ScreenImageArraySizeVariable(ScalarVariable, _ScreenImageArraySizeVariableMixin):
+class ScreenImageArrayRowSizeVariable(ScalarVariable, _ScreenImageArrayRowSizeVariableMixin):
     """
-    Screen image array size."""
+    Screen image array rowsize.
+    """
+
+class ScreenImageArrayColSizeVariable(ScalarVariable, _ScreenImageArrayColSizeVariableMixin):
+    """
+    Screen image array colsize.
+    """
 
 class ScreenOrientationVariable(EnumVariable, _ScreenOrientationVariableMixin):
     """

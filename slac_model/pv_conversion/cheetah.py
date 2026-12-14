@@ -148,12 +148,16 @@ get_cavity_preq_readback = get_cavity_preq
 @validate_element(element_type="screen")
 def get_screen_image(simulator, element_name: str, shape=None, pixel_size=None):
 	# shape/pixel_size are accepted for backend-signature parity but unused: Cheetah screens carry their own geometry.
-	return _get_element(simulator, element_name).reading.mT * 65535
-
+	return _get_element(simulator, element_name).reading * 65535
 
 def get_screen_image_array_size(simulator, element_name: str, shape=None, index: int = 0):
 	return _get_element(simulator, element_name).resolution[index]
 
+def get_screen_image_array_col_size(simulator, element_name: str, shape=None, index: int = 1):
+	return _get_element(simulator, element_name).resolution[index]
+
+def get_screen_image_array_row_size(simulator, element_name: str, shape=None, index: int = 0):
+	return _get_element(simulator, element_name).resolution[index]
 
 def get_screen_resolution(simulator, element_name: str, pixel_size=None) -> torch.Tensor:
 	return _get_element(simulator, element_name).pixel_size[0] * 1e6
