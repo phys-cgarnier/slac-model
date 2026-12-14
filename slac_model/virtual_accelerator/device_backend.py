@@ -25,8 +25,15 @@ class ModelPV(_OfflinePV):
         return v
 
     def put(self, value=None, wait=False, **kw):
+        var = self._model.supported_variables[self.pvname]
+        if hasattr(var, "options") and isinstance(value, int):
+            value = var.options[value]           # enum puts arrive as an index, e.g. Magnet.trim()
         self._model.set({self.pvname: value})
         return 1
+
+    def get_ctrlvars(self, timeout=None, **kw):
+        var = self._model.supported_variables[self.pvname]
+        return {"enum_strs": list(var.options)} if hasattr(var, "options") else {}
 
 def lume_device(device, model):
     """Replace a device's PVs with ModelPVs for every PV the model serves."""
