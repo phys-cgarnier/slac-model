@@ -18,7 +18,7 @@ class ModelPV(_OfflinePV):
         if hasattr(v, "detach"):                 # torch -> numpy
             v = v.detach().cpu().numpy()
         if isinstance(v, np.ndarray) and v.ndim > 0:
-            print(v.shape)
+
             return v.ravel()
         if np.ndim(v) == 0:
             return np.asarray(v).item()                   # Screen.image reshapes itself
