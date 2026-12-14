@@ -20,7 +20,7 @@ Usage:
 
 from lume.variables import EnumVariable as LumeEnumVariable
 from lume_torch.variables import TorchScalarVariable as LumeTorchScalarVariable
-
+from lume_torch.variables import TorchNDVariable as LumeTorchNDArrayVariable
 from slac_model.virtual_accelerator._actions_base import (
     AgnosticSimulatorMixin,
     _QuadrupoleBCTRLVariableMixin,
@@ -51,6 +51,10 @@ from slac_model.virtual_accelerator._actions_base import (
     _CavityPREQReadbackVariableMixin,
     _DummyEnumVariableMixin,
     _CavityMODECFGVariableMixin,
+    _ScreenImageVariableMixin,
+    _ScreenResolutionVariableMixin,
+    _ScreenImageArraySizeVariableMixin,
+    _ScreenOrientationVariableMixin,
 )
 
 
@@ -71,6 +75,11 @@ class EnumVariable(AgnosticSimulatorMixin, LumeEnumVariable):
     variable creation without get_variable_class().
     """
     
+    _conversion_module_path = "slac_model.pv_conversion.cheetah"
+
+
+class NDArrayVariable(AgnosticSimulatorMixin, LumeTorchNDArrayVariable):
+    """Base NDArray variable with Cheetah conversion module support."""
     _conversion_module_path = "slac_model.pv_conversion.cheetah"
 
 
@@ -239,4 +248,28 @@ class DummyEnumVariable(_DummyEnumVariableMixin, EnumVariable):
 class CavityMODECFGVariable(EnumVariable, _CavityMODECFGVariableMixin):
     """
     Action that operates on the mode configuration property of a cavity.
+    """
+
+
+# ============================================================================
+# Scrizzies
+# ============================================================================
+
+class ScreenImageVariable(ScalarVariable, _ScreenImageVariableMixin):
+    """
+    Screen image readback.
+    """
+
+class ScreenResolutionVariable(ScalarVariable, _ScreenResolutionVariableMixin):
+    """
+    Screen resolution readback.
+    """
+
+class ScreenImageArraySizeVariable(ScalarVariable, _ScreenImageArraySizeVariableMixin):
+    """
+    Screen image array size."""
+
+class ScreenOrientationVariable(EnumVariable, _ScreenOrientationVariableMixin):
+    """
+    Screen orientation.
     """

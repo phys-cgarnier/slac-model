@@ -1,4 +1,7 @@
 # Mapping of device types and accessors to LUME variables
+
+
+
 ACCESSOR_MAPPING = {
     "QUAD": {
         "bact": "QuadrupoleBACTVariable",
@@ -68,5 +71,14 @@ ACCESSOR_MAPPING = {
         "phase_desired": "KlystronPDESVariable",
         "phase_desired_beamcode1": "KlystronPDESVariable",
         "phase_desired_beamcode2": "KlystronPDESVariable",
+    },
+    "PROF": {
+        "image": "ScreenImageVariable",
+        "resolution": "ScreenResolutionVariable",
+        "n_row": "ScreenImageArraySizeVariable",
+        "n_col": "ScreenImageArraySizeVariable",
+        "orient_x": "ScreenOrientationVariable",
+        "orient_y": "ScreenOrientationVariable"
     }
+
 }

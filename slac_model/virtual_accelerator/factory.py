@@ -55,6 +55,7 @@ def create_virtual_accelerator(simulator: Any, beampath: str) -> LUMEModel:
         accessor_mapping = ACCESSOR_MAPPING.get(device_type, {})
         if not accessor_mapping:
             continue
+        # custom logic here for screen accessor? need to create from 
         device_accessors = get_all_accessors(device_name)
         missing_accessors = accessor_mapping.keys() - device_accessors.keys()
         if missing_accessors:

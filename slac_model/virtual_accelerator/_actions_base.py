@@ -291,3 +291,24 @@ class _CavityMODECFGVariableMixin(WritableActionMixin):
     get_function: str = "get_cavity_modecfg"
     set_function: str = "set_cavity_modecfg"
 
+
+class _ScreenImageVariableMixin(ReadOnlyActionMixin):
+    """Mixin for screen image readback variables."""
+    # no more concept of attributes, just functions
+    get_function: str = "get_screen_image"
+
+
+class _ScreenResolutionVariableMixin(ReadOnlyActionMixin):
+    """Mixin for screen resolution readback variables."""
+    get_function: str = "get_screen_resolution"
+
+
+class _ScreenImageArraySizeVariableMixin(ReadOnlyActionMixin):
+    """Mixin for screen image array size."""
+    get_function: str = "get_screen_image_array_size"
+
+
+class _ScreenOrientationVariableMixin(ReadOnlyActionMixin):
+    """Mixin for screen orientation."""
+    get_function: str = "get_screen_orientation"
+
