@@ -232,7 +232,7 @@ class _KlystronBeamcode1StatVariableMixin(WritableActionMixin):
 
 
 class _KlystronBeamcode2StatVariableMixin(WritableActionMixin):
-    """Mixin for klystron BEAMCODE2 status: PV == 2 -> on (IN_USE=1)."""
+    """Mixin for klystron BEAMCODE2 status: PV == 1 -> on (IN_USE=1)."""
     unit: str = "bit"
     get_function: str = "get_klystron_beamcode2_stat"
     set_function: str = "set_klystron_beamcode2_stat"
