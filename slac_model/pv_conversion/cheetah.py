@@ -166,6 +166,12 @@ def get_screen_resolution(simulator, element_name: str, pixel_size=None) -> torc
 	return _get_element(simulator, element_name).pixel_size[0] * 1e6
 
 
+@validate_element(element_type="screen")
+def get_screen_orientation(simulator, element_name: str) -> str:
+	# Cheetah readings are already in beam coordinates, so slac-devices must not flip them.
+	return "Positive"
+
+
 def get_cavity_modecfg(simulator, element_name: str) -> str:
 	return "ACCEL_STDBY"
 

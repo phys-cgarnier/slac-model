@@ -314,7 +314,7 @@ class _ScreenImageArrayColSizeVariableMixin(ReadOnlyActionMixin):
     unit: str = "pixels"
 
 class _ScreenOrientationVariableMixin(ReadOnlyActionMixin):
-    """Mixin for screen orientation."""
+    """Mixin for screen orientation (X_ORIENT / Y_ORIENT)."""
     get_function: str = "get_screen_orientation"
-
-#TODO: setup orientation pvs
+    options: list[str] = ["Positive", "Negative"]
+    default_value: str = "Positive"
