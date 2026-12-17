@@ -1,7 +1,4 @@
 # Mapping of device types and accessors to LUME variables
-
-
-
 ACCESSOR_MAPPING = {
     "QUAD": {
         "bact": "QuadrupoleBACTVariable",
@@ -10,9 +7,7 @@ ACCESSOR_MAPPING = {
         "bcon": "QuadrupoleBCTRLVariable",
         "bmax": "BmaxVariable",
         "bmin": "BminVariable",
-        #"ctrl": "ControlStateVariable"
-        "ctrl": "QuadrupoleCTRLVariable"
-
+        "ctrl": "ControlStateVariable"
     },
     "BPM": {
         "tmit": "BPMTMITDummyVariable",
@@ -71,14 +66,20 @@ ACCESSOR_MAPPING = {
         "phase_desired": "KlystronPDESVariable",
         "phase_desired_beamcode1": "KlystronPDESVariable",
         "phase_desired_beamcode2": "KlystronPDESVariable",
-    },
+    }
+}
+
+# Cheetah extends the shared mapping with screens and a CTRL enum that accepts
+# magnet commands (e.g. TRIM). These are not implemented for Bmad yet.
+CHEETAH_ACCESSOR_MAPPING = {
+    **ACCESSOR_MAPPING,
+    "QUAD": {**ACCESSOR_MAPPING["QUAD"], "ctrl": "QuadrupoleCTRLVariable"},
     "PROF": {
         "image": "ScreenImageVariable",
         "resolution": "ScreenResolutionVariable",
         "n_row": "ScreenImageArrayRowSizeVariable",
         "n_col": "ScreenImageArrayColSizeVariable",
         "orient_x": "ScreenOrientationVariable",
-        "orient_y": "ScreenOrientationVariable"
-    }
-
+        "orient_y": "ScreenOrientationVariable",
+    },
 }
