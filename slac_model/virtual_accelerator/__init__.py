@@ -79,7 +79,7 @@ CHEETAH_ACCESSOR_MAPPING = {
         "resolution": "ScreenResolutionVariable",
         "n_row": "ScreenImageArrayRowSizeVariable",
         "n_col": "ScreenImageArrayColSizeVariable",
-        "orient_x": "ScreenOrientationVariable",
-        "orient_y": "ScreenOrientationVariable",
+        "orient_x": "ScreenOrientationXVariable",
+        "orient_y": "ScreenOrientationYVariable",
     },
 }

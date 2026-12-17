@@ -149,7 +149,14 @@ get_cavity_preq_readback = get_cavity_preq
 def get_screen_image(simulator, element_name: str, shape=None, pixel_size=None):
 	# shape/pixel_size are accepted for backend-signature parity but unused: Cheetah screens carry their own geometry.
 	# Transpose Cheetah's (y, x) reading to (x, y): slac-devices and slac-measurements treat image axis 0 as x.
-	return _get_element(simulator, element_name).reading.mT * 65535
+	image = _get_element(simulator, element_name).reading.mT * 65535
+	# Undo in advance the flip slac-devices applies on "Negative" axes, so the served image
+	# looks like the raw camera image and slac-devices recovers beam coordinates, as on the machine.
+	if get_screen_orientation_x(simulator, element_name) == "Negative":
+		image = image.flip(-2)
+	if get_screen_orientation_y(simulator, element_name) == "Negative":
+		image = image.flip(-1)
+	return image
 
 def get_screen_image_array_size(simulator, element_name: str, shape=None, index: int = 0):
 	return _get_element(simulator, element_name).resolution[index]
@@ -167,9 +174,15 @@ def get_screen_resolution(simulator, element_name: str, pixel_size=None) -> torc
 
 
 @validate_element(element_type="screen")
-def get_screen_orientation(simulator, element_name: str) -> str:
-	# Cheetah readings are already in beam coordinates, so slac-devices must not flip them.
-	return "Positive"
+def get_screen_orientation_x(simulator, element_name: str) -> str:
+	# Machine X_ORIENT, stored in the element metadata by the model builder; Cheetah itself has no orientation.
+	return _get_element(simulator, element_name).metadata.get("orient_x", "Positive")
+
+
+@validate_element(element_type="screen")
+def get_screen_orientation_y(simulator, element_name: str) -> str:
+	# Machine Y_ORIENT, stored in the element metadata by the model builder; Cheetah itself has no orientation.
+	return _get_element(simulator, element_name).metadata.get("orient_y", "Positive")
 
 
 def get_cavity_modecfg(simulator, element_name: str) -> str:

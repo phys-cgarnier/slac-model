@@ -313,8 +313,14 @@ class _ScreenImageArrayColSizeVariableMixin(ReadOnlyActionMixin):
     get_function: str = "get_screen_image_array_col_size"
     unit: str = "pixels"
 
-class _ScreenOrientationVariableMixin(ReadOnlyActionMixin):
-    """Mixin for screen orientation (X_ORIENT / Y_ORIENT)."""
-    get_function: str = "get_screen_orientation"
+class _ScreenOrientationXVariableMixin(ReadOnlyActionMixin):
+    """Mixin for screen x orientation (X_ORIENT)."""
+    get_function: str = "get_screen_orientation_x"
+    options: list[str] = ["Positive", "Negative"]
+    default_value: str = "Positive"
+
+class _ScreenOrientationYVariableMixin(ReadOnlyActionMixin):
+    """Mixin for screen y orientation (Y_ORIENT)."""
+    get_function: str = "get_screen_orientation_y"
     options: list[str] = ["Positive", "Negative"]
     default_value: str = "Positive"

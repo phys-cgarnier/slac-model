@@ -55,7 +55,8 @@ from slac_model.virtual_accelerator._actions_base import (
     _ScreenResolutionVariableMixin,
     _ScreenImageArrayRowSizeVariableMixin,
     _ScreenImageArrayColSizeVariableMixin,
-    _ScreenOrientationVariableMixin,
+    _ScreenOrientationXVariableMixin,
+    _ScreenOrientationYVariableMixin,
 )
 
 
@@ -276,7 +277,12 @@ class ScreenImageArrayColSizeVariable(ScalarVariable, _ScreenImageArrayColSizeVa
     Screen image array colsize.
     """
 
-class ScreenOrientationVariable(EnumVariable, _ScreenOrientationVariableMixin):
+class ScreenOrientationXVariable(EnumVariable, _ScreenOrientationXVariableMixin):
     """
-    Screen orientation.
+    Screen x orientation.
+    """
+
+class ScreenOrientationYVariable(EnumVariable, _ScreenOrientationYVariableMixin):
+    """
+    Screen y orientation.
     """

@@ -50,5 +50,8 @@ Repository = "https://github.com/slaclab/slac-model"
 [tool.setuptools.packages.find]
 include = ["slac_model*"]
 
+[tool.setuptools.package-data]
+slac_model = ["data/*.yaml"]
+
 [tool.pytest.ini_options]
 testpaths = ["slac_model/tests"]
