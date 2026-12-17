@@ -266,8 +266,9 @@ def set_cavity_modecfg(simulator: Tao, element_name: str, value: str):
         raise ValueError(f"Invalid value for CavityMODECFGVariable: {value}")
 
 def _make_klystron_beamcode_stat_funcs(on_value: int):
-    # Production BEAMCODE{1,2}_STAT is a float (0.0, 1.0, 2.0, 4.0 bypassed, ...).
-    # Only the beamcode's on-value maps to IN_USE=1; everything else is off.
+    # Production BEAMCODE{1,2}_STAT is a float; both report 1.0 when the
+    # station is on for that beam and 0.0 otherwise (bypassed/other states
+    # also map to off). PV == 1 -> IN_USE=1; anything else -> IN_USE=0.
     def from_pv(value) -> int:
         return 1 if value == on_value else 0
 
@@ -341,7 +342,7 @@ get_klystron_beamcode1_stat, set_klystron_beamcode1_stat = (
     _make_klystron_beamcode_stat_funcs(on_value=1)
 )
 get_klystron_beamcode2_stat, set_klystron_beamcode2_stat = (
-    _make_klystron_beamcode_stat_funcs(on_value=2)
+    _make_klystron_beamcode_stat_funcs(on_value=1)
 )
 
 
