@@ -3,8 +3,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+import requests
 import yaml
 from epics import caget
+from meme.archive.archive import ArchiveRetrievalError
 from pykern.pkcollections import PKDict
 
 import slac_db.device
@@ -27,7 +29,9 @@ def get_archived_wrapper(pv: str) -> Any:
             datetime.now(timezone.utc),
             allow_missing=True
         ).get(pv)
-    except Exception as e:
+    except (ArchiveRetrievalError, requests.RequestException) as e:
+        # PV exists but the archiver couldn't be reached or returned an error;
+        # PVs that simply aren't archived come back as None via allow_missing.
         print(f"Archiver lookup failed for {pv}: {e}")
         return None
 
