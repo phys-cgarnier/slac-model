@@ -253,7 +253,7 @@ class CavityMODECFGVariable(EnumVariable, _CavityMODECFGVariableMixin):
 
 
 # ============================================================================
-# Scrizzies
+# Screen Variables
 # ============================================================================
 
 class ScreenImageVariable(ScalarVariable, _ScreenImageVariableMixin):
