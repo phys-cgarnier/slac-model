@@ -1,4 +1,6 @@
 from slac_tools.lazy_pv import LazyPV
+
+from slac_devices.reader import create_device
 import numpy as np
 
 class _OfflinePV(LazyPV):
@@ -35,8 +37,9 @@ class ModelPV(_OfflinePV):
         var = self._model.supported_variables[self.pvname]
         return {"enum_strs": list(var.options)} if hasattr(var, "options") else {}
 
-def lume_device(device, model):
-    """Replace a device's PVs with ModelPVs for every PV the model serves."""
+
+def create_lume_device(name, model):
+    device = create_device(name)
     pvs = device.controls_information.PVs
     swapped = {
         name: ModelPV(pv.pvname, model)
