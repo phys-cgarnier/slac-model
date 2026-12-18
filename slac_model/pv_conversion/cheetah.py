@@ -184,6 +184,11 @@ def get_screen_orientation_y(simulator, element_name: str) -> str:
 	# Machine Y_ORIENT, stored in the element metadata by the model builder; Cheetah itself has no orientation.
 	return _get_element(simulator, element_name).metadata.get("orient_y", "Positive")
 
+def set_screen_orientation_x(simulator, element_name: str, value: str):
+	_get_element(simulator, element_name).metadata["orient_x"] = value
+
+def set_screen_orientation_y(simulator, element_name: str, value: str):
+	_get_element(simulator, element_name).metadata["orient_y"] = value
 
 def get_cavity_modecfg(simulator, element_name: str) -> str:
 	return "ACCEL_STDBY"
