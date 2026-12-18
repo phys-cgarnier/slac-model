@@ -20,11 +20,6 @@ dependencies = [
 [project.optional-dependencies]
 cheetah = ["cheetah-accelerator", "lume-cheetah", "torch"]
 bmad = ["pytao", "lume-bmad"]
-# slac_model.virtual_accelerator.lume_device: slac-devices backed by a LUMEModel
-devices = [
-    "slac-devices @ git+https://github.com/slaclab/slac-devices.git@main",
-    "slac-tools @ git+https://github.com/slaclab/slac-tools.git@main",
-]
 impact = [
     "lume-impact", 
     "distgen @ git+https://github.com/ColwynGulliford/distgen"
@@ -37,8 +32,6 @@ all = [
     "lume-bmad", 
     "lume-impact", 
     "distgen @ git+https://github.com/ColwynGulliford/distgen", 
-    "slac-devices @ git+https://github.com/slaclab/slac-devices.git@main",
-    "slac-tools @ git+https://github.com/slaclab/slac-tools.git@main",
     "pytest"
 ]
 test = ["pytest"]
@@ -49,9 +42,6 @@ Repository = "https://github.com/slaclab/slac-model"
 
 [tool.setuptools.packages.find]
 include = ["slac_model*"]
-
-[tool.setuptools.package-data]
-slac_model = ["data/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["slac_model/tests"]
